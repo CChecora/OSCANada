@@ -630,6 +630,15 @@ a:hover {
   opacity: 0.85;
 }
 
+.press-substack {
+  flex-direction: column;
+  gap: 6px;
+  color: #222;
+  font: 700 clamp(16px, 2vw, 22px)/1.1 Georgia, serif;
+  text-align: center;
+  text-decoration: none;
+}
+
 /* Hover polish */
 .press-item:hover {
   transform: translateY(-2px);
@@ -916,7 +925,7 @@ a:hover {
     grid-template-columns: repeat(2, 1fr);
   }
     /* If the last item is alone, center it */
-  .press-grid > .press-item:last-child {
+  .press-grid > .press-item:last-child:nth-child(odd) {
     grid-column: 1 / -1;     /* span both columns */
     justify-self: center;    /* center within the row */
   }
@@ -927,6 +936,10 @@ a:hover {
 }
 
 @media (min-width: 701px) {
+  .press-grid > .press-item:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+
   .about-photo:last-child {
     margin-top: 0;         /* remove stagger */
     margin-left: -48px;    /* keep overlap */
