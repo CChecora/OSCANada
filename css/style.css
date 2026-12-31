@@ -612,6 +612,7 @@ a:hover {
 /* Each logo link */
 .press-item {
   display: flex;
+  min-width: 0;
   align-items: center;
   justify-content: center;
   height: 96px;              /* 🔑 equal visual height */
@@ -623,7 +624,9 @@ a:hover {
 
 /* Logo itself */
 .press-item img {
-  max-height: 100%;
+  /* Reserve the 12px padding above and below each logo on first render. */
+  max-height: 72px;
+  min-width: 0;
   max-width: 100%;
   object-fit: contain;      /* 🔑 prevents cropping */
   display: block;
@@ -932,6 +935,10 @@ a:hover {
 
   .press-item {
     height: 84px;
+  }
+
+  .press-item img {
+    max-height: 60px;
   }
 }
 
